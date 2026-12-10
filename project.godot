@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="final_game"
+config/name="Max's Taxing Adventure"
 run/main_scene="uid://co8o7o846xpjo"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://b0p5vvpi8vsnk"

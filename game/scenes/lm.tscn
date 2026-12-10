@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cpyed0lu264sr"]
+
+[ext_resource type="VideoStream" uid="uid://dak0ltwdveshm" path="res://videos/LittleMacFSmash-ezgif.com-gif-to-mp4-converter.ogv" id="1_mk0xu"]
+[ext_resource type="Script" uid="uid://bv5cpoj2spfyb" path="res://game/scripts/video_stream_player.gd" id="2_hvxms"]
+[ext_resource type="VideoStream" uid="uid://dhg8jh340awbv" path="res://videos/LittleMacGrab-ezgif.com-gif-to-mp4-converter.ogv" id="3_wsxdf"]
+[ext_resource type="VideoStream" uid="uid://dlse0ecg58r7o" path="res://videos/LittleMacJabRapid-ezgif.com-gif-to-mp4-converter.ogv" id="4_atb3d"]
+[ext_resource type="VideoStream" uid="uid://bsfl4js2324c8" path="res://videos/LittleMacKOPunchG-ezgif.com-gif-to-mp4-converter.ogv" id="5_axybe"]
+[ext_resource type="Texture2D" uid="uid://c3m4g4has4idl" path="res://pictures/lm.webp" id="6_atb3d"]
+[ext_resource type="AudioStream" uid="uid://51bnm1xjm7ro" path="res://musicnsounds/kopunch.mp3" id="7_axybe"]
+[ext_resource type="AudioStream" uid="uid://dri5jskbmk5a3" path="res://musicnsounds/rapidjab.mp3" id="8_th750"]
+
+[node name="lm" type="Node2D" unique_id=1582380135]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1076027384]
+position = Vector2(574.00006, 326)
+scale = Vector2(6.0526314, 2.6887968)
+texture = ExtResource("6_atb3d")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1812998441]
+offset_right = 1184.0
+offset_bottom = 534.0
+scale = Vector2(0.24317826, 0.4267349)
+stream = ExtResource("1_mk0xu")
+speed_scale = 10.0
+loop = true
+script = ExtResource("2_hvxms")
+
+[node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="." unique_id=684526999]
+offset_left = 403.0
+offset_top = 91.0
+offset_right = 1145.0
+offset_bottom = 711.0
+scale = Vector2(0.3656716, 0.55912626)
+stream = ExtResource("3_wsxdf")
+speed_scale = 8.0
+loop = true
+script = ExtResource("2_hvxms")
+
+[node name="VideoStreamPlayer3" type="VideoStreamPlayer" parent="." unique_id=988632233]
+offset_left = 60.0
+offset_top = 385.00006
+offset_right = 2383.3984
+offset_bottom = 919.00006
+scale = Vector2(0.24317826, 0.4267349)
+stream = ExtResource("4_atb3d")
+speed_scale = 12.0
+loop = true
+script = ExtResource("2_hvxms")
+
+[node name="VideoStreamPlayer4" type="VideoStreamPlayer" parent="." unique_id=32410776]
+offset_left = 695.0
+offset_top = 7.9999695
+offset_right = 1879.0
+offset_bottom = 1282.5067
+scale = Vector2(0.24317826, 0.4267349)
+stream = ExtResource("5_axybe")
+speed_scale = 27.8
+loop = true
+script = ExtResource("2_hvxms")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=78320017]
+stream = ExtResource("7_axybe")
+volume_db = 11.159
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=391235058]
+stream = ExtResource("8_th750")
+volume_db = 24.0
+autoplay = true

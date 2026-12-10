@@ -5,10 +5,10 @@ extends Node2D
 var rf = 100
 
 func _on_next_pressed() -> void:
-	get_tree().change_scene_to_file("res://game/scenes/game.tscn")
+	get_tree().change_scene_to_file("res://game/scenes/cutsene_7.tscn")
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://game/scenes/cutsene_4.tscn")
+	get_tree().change_scene_to_file("res://game/scenes/cutsene_5.tscn")
 
 func _ready() -> void:
 	for trans in range(101):

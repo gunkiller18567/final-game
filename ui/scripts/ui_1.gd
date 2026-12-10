@@ -27,3 +27,7 @@ func _on_quit_pressed() -> void:
 
 func _on_back_options_pressed() -> void:
 	_ready()
+
+
+func _on_lm_pressed() -> void:
+	get_tree().change_scene_to_file("res://game/scenes/lm.tscn")

@@ -16,8 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://cs8phbvbpvvgl" path="res://pictures/cake_fin.png" id="8_0xtou"]
 [ext_resource type="AudioStream" uid="uid://b12tkljue6upx" path="res://musicnsounds/5566049398947840.wav" id="9_dyrm1"]
 [ext_resource type="AudioStream" uid="uid://bcceqa73pgjqv" path="res://musicnsounds/Record (online-voice-recorder.com) (4).mp3" id="9_tgyvi"]
+[ext_resource type="PackedScene" uid="uid://clumiymxun7b6" path="res://go.tscn" id="10_j0spt"]
 [ext_resource type="AudioStream" uid="uid://ds63ptciotfs6" path="res://musicnsounds/Record (online-voice-recorder.com) (5).mp3" id="10_vx5xr"]
+[ext_resource type="AudioStream" uid="uid://wvggimac4wf1" path="res://musicnsounds/gtho.mp3" id="11_tgyvi"]
 [ext_resource type="Script" uid="uid://b5w7opmus4th2" path="res://game/scripts/AP1.gd" id="12_r514v"]
+[ext_resource type="AudioStream" uid="uid://bac723fovlvs" path="res://musicnsounds/Record (online-voice-recorder.com).mp3" id="12_skanp"]
+[ext_resource type="Texture2D" uid="uid://dk6eykotqdjwk" path="res://pictures/evilconti.png" id="21_vx5xr"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j0spt"]
 load_path = "res://.godot/imported/short_kb.png-eaa110fa19d17730311866994556fb13.ctex"
@@ -37,6 +41,12 @@ size = Vector2(81, 92)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ophfk"]
 size = Vector2(231, 101)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svdlh"]
+size = Vector2(4709, 230)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qexor"]
+size = Vector2(90, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbyh4"]
 size = Vector2(4.9509315, 6.9570885)
 
@@ -45,30 +55,6 @@ size = Vector2(136, 20)
 
 [sub_resource type="Animation" id="Animation_skanp"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../convery2/Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("belt:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
 
 [sub_resource type="Animation" id="Animation_dyrm1"]
 resource_name = "rotate"
@@ -117,6 +103,15 @@ size = Vector2(4.9509315, 6.9570885)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erus7"]
 size = Vector2(4.9509315, 6.9570885)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7blr5"]
+size = Vector2(37.432476, 0.3945423)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkixo"]
+size = Vector2(10.478931, 0.0824592)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hloip"]
+size = Vector2(10.487232, 0.0824592)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vx5xr"]
 size = Vector2(11.977066, 48.99579)
@@ -174,6 +169,15 @@ load_path = "res://.godot/imported/brickwall.jpg-2772aa11634bc7d266bdb7eaee9fb81
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ww8i8"]
 size = Vector2(14.04537, 20)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r514v"]
+load_path = "res://.godot/imported/short_kb.png-eaa110fa19d17730311866994556fb13.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qbne"]
+size = Vector2(1.5348785, 2.3199444)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnxmk"]
+size = Vector2(1.5348785, 2.3199444)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hb1va"]
 size = Vector2(1.839324, 2.3798609)
 
@@ -184,10 +188,13 @@ size = Vector2(25.09063, 3.3584003)
 size = Vector2(0.713523, 0.41232324)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hoedv"]
-size = Vector2(0.94361955, 0.50321996)
+size = Vector2(1.0987939, 0.50321996)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_es1v2"]
-size = Vector2(0, 0)
+size = Vector2(0.3387426, 4.4226646e-05)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i0idn"]
+size = Vector2(1.1920929e-07, 0.10733342)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1rk1"]
 size = Vector2(462, 92)
@@ -207,10 +214,12 @@ colors = PackedColorArray(1, 0, 0, 1, 1, 0.64705884, 0, 1, 1, 1, 0, 1, 0, 0.5019
 metadata/_snap_enabled = true
 metadata/_snap_count = 6
 
-[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_es1v2"]
-
 [node name="game" type="Node2D" unique_id=2146375356]
 script = ExtResource("1_4osd1")
+
+[node name="Sprite2D2" parent="." unique_id=514372042 instance=ExtResource("10_j0spt")]
+position = Vector2(930.99994, 5996987)
+scale = Vector2(0.23906842, 0.2262884)
 
 [node name="canvaslayer" parent="." unique_id=853295790 instance=ExtResource("2_ru4j2")]
 visible = false
@@ -409,17 +418,17 @@ text = "press w and s to
 go up and down trusses"
 
 [node name="Label2" type="Label" parent="background" unique_id=155398818]
-offset_left = -44.0
-offset_top = -704.0
-offset_right = 92.0
-offset_bottom = -641.0
+offset_left = -33.0
+offset_top = -659.0
+offset_right = 103.0
+offset_bottom = -596.0
 theme_override_font_sizes/font_size = 9
 text = "watch out for
 real ones 😛"
 label_settings = SubResource("LabelSettings_ibt14")
 
 [node name="maximillian" parent="." unique_id=2047278440 instance=ExtResource("4_ngn8n")]
-position = Vector2(487, -1461)
+position = Vector2(844, -1667)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="cardinal_trigger" type="Area2D" parent="." unique_id=1609618168]
@@ -471,6 +480,28 @@ stream = ExtResource("10_vx5xr")
 pitch_scale = 1.6
 max_polyphony = 2
 bus = &"sound effects"
+
+[node name="gtho_trigger" type="Area2D" parent="." unique_id=382834717]
+position = Vector2(926, 5996952)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gtho_trigger" unique_id=1759993114]
+position = Vector2(1428.5, -60)
+shape = SubResource("RectangleShape2D_svdlh")
+
+[node name="AudioStreamPlayer_gtho" type="AudioStreamPlayer" parent="gtho_trigger" unique_id=1335834769]
+stream = ExtResource("11_tgyvi")
+volume_db = 19.102
+
+[node name="AudioStreamPlayer_maxscream" type="AudioStreamPlayer" parent="gtho_trigger" unique_id=454506225]
+stream = ExtResource("12_skanp")
+volume_db = 23.878
+pitch_scale = 1.49
+
+[node name="gtho_trigger2" type="Area2D" parent="." unique_id=1291147035]
+position = Vector2(901, -1591)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gtho_trigger2" unique_id=2135359483]
+shape = SubResource("RectangleShape2D_qexor")
 
 [node name="convery1" type="RigidBody2D" parent="." unique_id=858707005]
 position = Vector2(-5, 7)
@@ -539,7 +570,7 @@ shape = SubResource("RectangleShape2D_tgyvi")
 
 [node name="belt" type="Sprite2D" parent="convery1" unique_id=1844783579]
 position = Vector2(686, -74)
-scale = Vector2(0.29890096, 0.2531646)
+scale = Vector2(0.28468743, 0.25244135)
 texture = ExtResource("5_ngn8n")
 vframes = 2
 
@@ -623,85 +654,28 @@ vframes = 2
 libraries/ = SubResource("AnimationLibrary_oicuu")
 script = ExtResource("12_r514v")
 
-[node name="convery3" type="RigidBody2D" parent="." unique_id=320781984]
-position = Vector2(641.00006, -1422)
-rotation = -0.0015948117
-lock_rotation = true
-freeze = true
-freeze_mode = 1
-linear_velocity = Vector2(150, 0)
-
-[node name="kb_ppg" type="Sprite2D" parent="convery3" unique_id=42126387]
-position = Vector2(-58.480568, -10.520722)
-rotation = -0.0016630887
-scale = Vector2(0.110719636, 0.1738765)
-texture = ExtResource("6_ru4j2")
-
-[node name="kill_bithox" type="Area2D" parent="convery3" unique_id=1687824929]
-position = Vector2(-53.367233, 1.3275222)
-rotation = -0.0016630887
-scale = Vector2(0.9999999, 1)
-collision_layer = 8
-collision_mask = 8
-
-[node name="kill_hitbox" type="CollisionShape2D" parent="convery3/kill_bithox" unique_id=321188628]
-position = Vector2(-5.154846, -12.053909)
-scale = Vector2(1.0000008, 1)
-shape = SubResource("RectangleShape2D_skanp")
-
-[node name="kb_ppg2" type="Sprite2D" parent="convery3" unique_id=1944848887]
-position = Vector2(-9.479022, -11.442668)
-rotation = -0.0016630887
-scale = Vector2(0.110719636, 0.1738765)
-texture = ExtResource("6_ru4j2")
-
-[node name="kill_bithox2" type="Area2D" parent="convery3" unique_id=1625531484]
-position = Vector2(-4.3656826, 0.40557575)
-rotation = -0.0016630887
-scale = Vector2(0.9999999, 1)
-collision_layer = 8
-collision_mask = 8
-
-[node name="kill_hitbox" type="CollisionShape2D" parent="convery3/kill_bithox2" unique_id=415150213]
-position = Vector2(-5.154846, -12.053909)
-scale = Vector2(1.0000008, 1)
-shape = SubResource("RectangleShape2D_oicuu")
-
-[node name="kb_ppg3" type="Sprite2D" parent="convery3" unique_id=1875511880]
-position = Vector2(43.519314, -10.358043)
-rotation = -0.0016630887
-scale = Vector2(0.110719636, 0.1738765)
-texture = ExtResource("6_ru4j2")
-
-[node name="kill_bithox3" type="Area2D" parent="convery3" unique_id=90404758]
-position = Vector2(48.632645, 1.490201)
-rotation = -0.0016630887
-scale = Vector2(0.9999999, 1)
-collision_layer = 8
-collision_mask = 8
-
-[node name="kill_hitbox" type="CollisionShape2D" parent="convery3/kill_bithox3" unique_id=21358128]
-position = Vector2(-5.154846, -12.053909)
-scale = Vector2(1.0000008, 1)
-shape = SubResource("RectangleShape2D_erus7")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="convery3" unique_id=445874261]
-position = Vector2(-0.22190595, -0.3527385)
-shape = SubResource("RectangleShape2D_tgyvi")
-
-[node name="Sprite2D" type="Sprite2D" parent="convery3" unique_id=1696057304]
-position = Vector2(-0.22184294, -0.3527385)
-scale = Vector2(0.29890096, 0.2531646)
-texture = ExtResource("5_ngn8n")
-flip_h = true
-vframes = 2
-
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="convery3" unique_id=2072060761]
-libraries/ = SubResource("AnimationLibrary_oicuu")
-script = ExtResource("12_r514v")
-
 [node name="terrain" type="StaticBody2D" parent="." unique_id=624582126]
 position = Vector2(548, 511)
+
+[node name="floor" type="CollisionShape2D" parent="terrain" unique_id=16922703]
+position = Vector2(1806, 5996526)
+scale = Vector2(125.88, 125.88)
+shape = SubResource("RectangleShape2D_7blr5")
+one_way_collision_margin = 1.4
+
+[node name="wall1" type="CollisionShape2D" parent="terrain" unique_id=1788049838]
+position = Vector2(450.16144, 5995852.5)
+rotation = 1.5742645
+scale = Vector2(125.884796, 115.64567)
+shape = SubResource("RectangleShape2D_rkixo")
+one_way_collision_margin = 1.4
+
+[node name="wall2" type="CollisionShape2D" parent="terrain" unique_id=365303481]
+position = Vector2(396.1007, 5995852)
+rotation = 1.5742645
+scale = Vector2(125.88, 125.88)
+shape = SubResource("RectangleShape2D_hloip")
+one_way_collision_margin = 1.4
 
 [node name="invisibleblock1" type="CollisionShape2D" parent="terrain" unique_id=149994154]
 position = Vector2(263, -648)
@@ -1343,6 +1317,55 @@ position = Vector2(-0.0071682334, 6.8044756e-06)
 scale = Vector2(0.062487565, 0.08876624)
 texture = SubResource("CompressedTexture2D_7hq56")
 
+[node name="block28" type="CollisionShape2D" parent="terrain" unique_id=2015514491]
+position = Vector2(90, -1933.0001)
+scale = Vector2(8.250528, 0.9673768)
+shape = SubResource("RectangleShape2D_ww8i8")
+one_way_collision_margin = 15.7
+
+[node name="kb_ppg" type="Sprite2D" parent="terrain/block28" unique_id=917328915]
+position = Vector2(-7.3112555, -5.953654)
+rotation = -3.1415925
+scale = Vector2(0.041361764, -0.16340221)
+texture = SubResource("CompressedTexture2D_r514v")
+
+[node name="kill_bithox" type="Area2D" parent="terrain/block28" unique_id=1385593167]
+position = Vector2(-7.68225, -5.975138)
+rotation = -0.012238894
+scale = Vector2(1.2171861, -2.8699327)
+collision_layer = 8
+collision_mask = 8
+
+[node name="kill_hitbox" type="CollisionShape2D" parent="terrain/block28/kill_bithox" unique_id=1560440401]
+position = Vector2(0.3286972, -0.28277588)
+rotation = -0.017453292
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_1qbne")
+
+[node name="kb_ppg2" type="Sprite2D" parent="terrain/block28" unique_id=214114103]
+position = Vector2(-0.52381134, -9.054824)
+rotation = -3.1415925
+scale = Vector2(0.041361764, -0.16340221)
+texture = SubResource("CompressedTexture2D_r514v")
+
+[node name="kill_bithox2" type="Area2D" parent="terrain/block28" unique_id=1142749307]
+position = Vector2(-0.89480495, -9.076309)
+rotation = -0.012238894
+scale = Vector2(1.2171861, -2.8699327)
+collision_layer = 8
+collision_mask = 8
+
+[node name="kill_hitbox" type="CollisionShape2D" parent="terrain/block28/kill_bithox2" unique_id=42515204]
+position = Vector2(0.3286969, -0.28276336)
+rotation = -0.017453294
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_mnxmk")
+
+[node name="brick28" type="Sprite2D" parent="terrain/block28" unique_id=2071440850]
+position = Vector2(-0.0071682334, 6.8044756e-06)
+scale = Vector2(0.062487565, 0.08876624)
+texture = SubResource("CompressedTexture2D_7hq56")
+
 [node name="kbs" type="Node2D" parent="terrain" unique_id=1805947622]
 position = Vector2(1.4337769, -0.00012207031)
 
@@ -1360,7 +1383,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="kill_hitbox" type="CollisionShape2D" parent="terrain/kbs/kill_bithox" unique_id=796242128]
-position = Vector2(0.8153229, 3.6440277)
+position = Vector2(0.8797362, 3.6429055)
 rotation = -0.017453285
 scale = Vector2(1.0000005, 1)
 shape = SubResource("RectangleShape2D_hb1va")
@@ -1398,8 +1421,8 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="kill_hitbox" type="CollisionShape2D" parent="terrain/kbs/kill_bithox3" unique_id=774599800]
-position = Vector2(0.17926693, -0.0664711)
-rotation = -0.017453264
+position = Vector2(0.0154619785, -0.14491877)
+rotation = -0.01745326
 scale = Vector2(2.2092068, 1.684704)
 shape = SubResource("RectangleShape2D_hoedv")
 
@@ -1411,7 +1434,7 @@ offset_bottom = -1921.9999
 text = "do NOT go here"
 
 [node name="pixel" type="CollisionShape2D" parent="terrain" unique_id=1537123764]
-position = Vector2(159, -2095)
+position = Vector2(156.16937, -2095)
 shape = SubResource("RectangleShape2D_es1v2")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="terrain/pixel" unique_id=733826211]
@@ -1432,14 +1455,18 @@ scale_amount_min = 0.01
 scale_amount_max = 0.01
 
 [node name="pixel2" type="CollisionShape2D" parent="terrain" unique_id=1710155805]
-position = Vector2(109, -2136)
+position = Vector2(106, -2136.0537)
+shape = SubResource("RectangleShape2D_i0idn")
+
+[node name="pixel3" type="CollisionShape2D" parent="terrain" unique_id=1294308487]
+position = Vector2(239, -2111)
 shape = SubResource("RectangleShape2D_es1v2")
 
 [node name="borders" type="StaticBody2D" parent="." unique_id=255089761]
 
 [node name="?" type="Sprite2D" parent="borders" unique_id=1311551904]
-position = Vector2(9048, -663)
-scale = Vector2(16.466446, 12.555797)
+position = Vector2(1000215.94, -855)
+scale = Vector2(412.62827, 273.0379)
 texture = ExtResource("6_avpn4")
 
 [node name="ground" type="CollisionShape2D" parent="borders" unique_id=1828016482]
@@ -1496,14 +1523,14 @@ offset_bottom = 706.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1472366264]
-offset_left = 582.0
-offset_top = 463.0
-offset_right = 622.0
-offset_bottom = 503.0
-stream = SubResource("VideoStreamTheora_es1v2")
+[node name="Evilconti" type="Sprite2D" parent="." unique_id=88545177]
+position = Vector2(891.49994, 5996997.5)
+scale = Vector2(0.085000075, 0.091988)
+texture = ExtResource("21_vx5xr")
 
 [connection signal="area_entered" from="cardinal_trigger" to="." method="_on_cardinal_trigger_area_entered"]
 [connection signal="area_entered" from="tree_trigger" to="." method="_on_tree_trigger_area_entered"]
 [connection signal="area_entered" from="pretend_cardinal_trigger" to="." method="_on_pretend_cardinal_trigger_area_entered"]
+[connection signal="area_entered" from="gtho_trigger" to="." method="_on_gtho_trigger_area_entered"]
+[connection signal="area_entered" from="gtho_trigger2" to="." method="_on_gtho_trigger_2_area_entered"]
 [connection signal="area_shape_entered" from="yay_cake" to="." method="_on_area_2d_area_shape_entered"]

@@ -5,10 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://bcqpcuoyduogc" path="res://pictures/spritesheet (1).png" id="3_ejicv"]
 [ext_resource type="Texture2D" uid="uid://cteudugm2tdta" path="res://pictures/watf.png" id="3_xlqrn"]
 [ext_resource type="Texture2D" uid="uid://cwtbpvs6u6i2" path="res://pictures/deadmax.png" id="4_ejicv"]
+[ext_resource type="Texture2D" uid="uid://d0v5epytdh7ej" path="res://pictures/aokokisawhh.png" id="4_hrqgg"]
 [ext_resource type="FontFile" uid="uid://ccgfbmphims21" path="res://ui/fonts/Raleway-VariableFont_wght.ttf" id="5_2q44g"]
+[ext_resource type="Texture2D" uid="uid://bfqjp7iyd0afk" path="res://pictures/koe_f1.png" id="6_ibt14"]
 [ext_resource type="AudioStream" uid="uid://bvrh0ipies7or" path="res://musicnsounds/Record (online-voice-recorder.com) (3).mp3" id="6_jas46"]
-[ext_resource type="Texture2D" uid="uid://c0d86j8wc17a0" path="res://pictures/spritesheet (4).png" id="6_xlqrn"]
-[ext_resource type="AudioStream" uid="uid://51bnm1xjm7ro" path="res://musicnsounds/audiomass-output.mp3" id="9_ibt14"]
+[ext_resource type="AudioStream" uid="uid://6q27oqpe5wmv" path="res://musicnsounds/kopunch2.mp3" id="9_ibt14"]
 
 [sub_resource type="GDScript" id="GDScript_0c6y7"]
 script/source = "extends CharacterBody2D
@@ -28,8 +29,13 @@ var fall = 16
 var facing = \"r\"
 var dead = false
 var is_punching = false
+var thyme = 0
 
 func _physics_process(delta: float) -> void:
+	thyme += 1
+	$Label2.text = str(thyme / 60)
+	if dead == true:
+		thyme = 0
 
 	if climbing == false:
 		gravity = 980
@@ -53,6 +59,7 @@ func _physics_process(delta: float) -> void:
 			if velocity.y > 0:
 				animation.stop()
 				animation.play(\"fall\")
+			
 
 	if is_on_floor():
 		if velocity.y == 0 and not is_punching:
@@ -96,6 +103,7 @@ func _physics_process(delta: float) -> void:
 			$CPUParticles2D.emitting = false
 	else:
 		$CPUParticles2D.emitting = false
+		
 
 	move_and_slide()
 
@@ -138,27 +146,39 @@ func trigger_ko_punch() -> void:
 	asp2.play()
 
 	for trans in range(11):
+		$alive.modulate = Color(1, 1, 1, 0)
 		$kopunch.modulate = Color(1, 1, 1, 1.0)
 		await get_tree().create_timer(0.001).timeout
 		if dead == true:
 			if facing == \"right\":
 				$dead.modulate = Color(1, 1, 1, 1)
+				$alive.modulate = Color(1, 1, 1, 0)
+				$kopunch.modulate = Color(1, 1, 1, 0.0)
 			if facing == \"left\":
 				$dead2.modulate = Color(1, 1, 1, 1)
 				$alive.modulate = Color(1, 1, 1, 0)
 				$Label.modulate = Color(1, 1, 1, 1)
 				$wit.modulate = Color(1, 1, 1, 0)
 				$wic.modulate = Color(1, 1, 1, 0)
+				$kopunch.modulate = Color(1, 1, 1, 0.0)
 				$CPUParticles2D.modulate = Color(1, 1, 1, 0)
 
 	await get_tree().create_timer(1.5).timeout
 
 	for trans in range(11):
-		$kopunch.modulate = Color(1, 1, 1, (10 - trans) / 1.0)
-		await get_tree().create_timer(0.05).timeout
+		if dead == true:
+			$kopunch.modulate = Color(1, 1, 1, (10 - trans) / 1.0)
+			$alive.modulate = Color(1, 1, 1, 0)
+		if dead == false:
+			$kopunch.modulate = Color(1, 1, 1, (10 - trans) / 0.0)
+			$alive.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(0.00001).timeout
 
 	is_punching = false
+	
 "
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibt14"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nxibs"]
 size = Vector2(15, 29)
@@ -291,7 +311,7 @@ tracks/0/path = NodePath("CharacterBody2D/kopunch:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.43333334, 0.6, 0.6666667, 0.76666665, 0.9, 1, 1.1333333, 1.2666667, 1.4, 1.5333333, 1.6666666, 1.8, 1.9333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
@@ -337,9 +357,23 @@ position = Vector2(40.6875, -39.0625)
 scale = Vector2(0.18087746, 0.17083332)
 texture = ExtResource("3_xlqrn")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2068455139]
+[node name="ahhhh" type="Sprite2D" parent="CharacterBody2D" unique_id=471656785]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(51.999996, -40)
+scale = Vector2(0.27521285, 0.21851467)
+texture = ExtResource("4_hrqgg")
+
+[node name="normalcam" type="Camera2D" parent="CharacterBody2D" unique_id=2068455139]
 zoom = Vector2(4, 4)
 position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Label2" type="Label" parent="CharacterBody2D" unique_id=743759847]
+offset_left = -98.0
+offset_top = -54.0
+offset_right = -58.0
+offset_bottom = -31.0
+label_settings = SubResource("LabelSettings_ibt14")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=602676555]
 position = Vector2(0.5, 14.5)
@@ -374,9 +408,9 @@ flip_h = true
 
 [node name="kopunch" type="Sprite2D" parent="CharacterBody2D" unique_id=314962678]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(17.000002, -5.499998)
+position = Vector2(2, 5)
 scale = Vector2(0.14625852, 0.13549618)
-texture = ExtResource("6_xlqrn")
+texture = ExtResource("6_ibt14")
 hframes = 20
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=1510186767]

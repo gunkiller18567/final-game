@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://csparo5dobp0k"]
 
-[ext_resource type="Script" uid="uid://dygwy42pxshw0" path="res://game/scenes/cutsene_3.gd" id="1_6ussg"]
+[ext_resource type="Script" uid="uid://dygwy42pxshw0" path="res://game/scripts/cutsene_3.gd" id="1_6ussg"]
 [ext_resource type="Texture2D" uid="uid://dx5r02lb0rlf" path="res://pictures/Screenshot 2026-10-02 075955.png" id="2_6ussg"]
 [ext_resource type="FontFile" uid="uid://clvb3agge1h0e" path="res://ui/fonts/PlaywriteNZBasicGuides-Regular.ttf" id="3_o3glk"]
 [ext_resource type="AudioStream" uid="uid://gbxp1h0foqmc" path="res://musicnsounds/6243060018708480.wav" id="4_mvvan"]
